@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeaveFlow Automated Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">LeaveFlow</p>
+        <h1 id="page-title">Automated Leave Note Generator</h1>
+        <p class="hero-copy">
+          Turn messy school absence details into a polished, printable leave application in seconds.
+        </p>
+      </div>
+      <div class="hero-card" aria-label="Generator highlights">
+        <span>Live preview</span>
+        <span>Smart dates</span>
+        <span>Printable letter</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Leave note generator workspace">
+      <form id="leave-form" class="generator-form" novalidate>
+        <div class="form-header">
+          <p class="eyebrow">Input details</p>
+          <h2>Create the application</h2>
+          <p>Fill in the fields once. LeaveFlow handles capitalization, dates, tone, and reason-specific notes.</p>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            Student full name
+            <input id="studentName" name="studentName" type="text" placeholder="e.g. naitik patil" required>
+          </label>
+
+          <label>
+            Class / Section
+            <input id="classSection" name="classSection" type="text" placeholder="e.g. 8-B" required>
+          </label>
+
+          <label>
+            Parent / Guardian name
+            <input id="parentName" name="parentName" type="text" placeholder="e.g. priya patil" required>
+          </label>
+
+          <label>
+            Recipient name
+            <input id="recipientName" name="recipientName" type="text" placeholder="e.g. mrs. sharma" required>
+          </label>
+
+          <label>
+            Recipient role
+            <select id="recipientRole" name="recipientRole">
+              <option value="Class Teacher">Class Teacher</option>
+              <option value="Principal">Principal</option>
+            </select>
+          </label>
+
+          <label>
+            School name
+            <input id="schoolName" name="schoolName" type="text" placeholder="e.g. Sunrise Public School" required>
+          </label>
+
+          <label>
+            City
+            <input id="city" name="city" type="text" placeholder="e.g. Pune" required>
+          </label>
+
+          <label>
+            Start date
+            <input id="startDate" name="startDate" type="date" required>
+          </label>
+
+          <label>
+            End date
+            <input id="endDate" name="endDate" type="date" required>
+          </label>
+
+          <label>
+            Reason
+            <select id="reason" name="reason">
+              <option value="Sick Leave">Sick Leave</option>
+              <option value="Urgent Piece of Work">Urgent Piece of Work</option>
+              <option value="Family Function">Family Function</option>
+            </select>
+          </label>
+
+          <label>
+            Tone
+            <select id="tone" name="tone">
+              <option value="formal">Formal letter</option>
+              <option value="casual">Casual message</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Additional details
+          <textarea id="additionalDetails" name="additionalDetails" rows="4" placeholder="Add medical certificate note, travel context, or assignment follow-up plan."></textarea>
+        </label>
+
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+        <div class="button-row">
+          <button type="submit">Generate note</button>
+          <button type="button" id="copyBtn" class="secondary">Copy</button>
+          <button type="button" id="printBtn" class="secondary">Print / PDF</button>
+        </div>
+      </form>
+
+      <aside class="preview-panel" aria-labelledby="preview-title">
+        <div class="preview-toolbar">
+          <div>
+            <p class="eyebrow">Output preview</p>
+            <h2 id="preview-title">Classic printed letter</h2>
+          </div>
+          <span id="day-count" class="day-count">0 days</span>
+        </div>
+        <article id="letter-preview" class="letter-paper" aria-live="polite"></article>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
